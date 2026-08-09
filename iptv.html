@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>SLine IPTV</title>
+
+    <link rel="stylesheet" href="iptv.css">
+
+    <!-- JavaScript faylı -->
+    <script src="iptv.js" defer></script>
+    <script src="language.js" defer></script>
+</head>
+
+<body>
+
+    <main class="app-container">
+
+        <!-- =================================
+             Qarşılama səhifəsi
+        ================================== -->
+
+        <section
+            class="screen welcome-page active"
+            id="welcomeScreen"
+        >
+
+            <!-- Logo hissəsi -->
+
+            <section class="brand-section">
+
+                <!-- Dil seçimi -->
+                <div class="welcome-language-switcher">
+
+    <button
+        class="welcome-language-button"
+        id="welcomeLanguageButton"
+        type="button"
+        aria-label="Dil seçimi"
+        aria-expanded="false"
+    >
+
+        <span
+            class="welcome-language-globe"
+            aria-hidden="true"
+        >
+            ◎
+        </span>
+
+        <span id="welcomeLanguageCode">
+            AZ
+        </span>
+
+        <span
+            class="welcome-language-arrow"
+            aria-hidden="true"
+        >
+            ⌄
+        </span>
+
+    </button>
+
+
+    <div
+        class="welcome-language-menu"
+        id="welcomeLanguageMenu"
+        aria-hidden="true"
+    >
+
+        <button
+            type="button"
+            class="welcome-language-option active"
+            data-lang="az"
+        >
+            <span>AZ</span>
+            <strong>Azərbaycan</strong>
+        </button>
+
+
+        <button
+            type="button"
+            class="welcome-language-option"
+            data-lang="en"
+        >
+            <span>EN</span>
+            <strong>English</strong>
+        </button>
+
+
+        <button
+            type="button"
+            class="welcome-language-option"
+            data-lang="ru"
+        >
+            <span>RU</span>
+            <strong>Русский</strong>
+        </button>
+
+    </div>
+
+</div>
+
+                <!-- Mərkəzi SLine / TV loqosu -->
+                <div class="welcome-brand-center">
+
+                    <div class="welcome-logo">
+                        <img
+                            src="img/image.png"
+                            alt="SLine"
+                        >
+                    </div>
+
+                    <div class="welcome-tv-badge">
+                        <span class="welcome-tv-play" aria-hidden="true"></span>
+                        <span>TV</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Film posterləri -->
+
+            <section class="poster-section">
+
+                <div class="poster-grid">
+
+                    <div class="poster">
+                        <img
+                            src="img/poster1.jfif"
+                            alt="Film posteri 1"
+                        >
+                    </div>
+
+                    <div class="poster">
+                        <img
+                            src="img/poster2.jpg"
+                            alt="Film posteri 2"
+                        >
+                    </div>
+
+                    <div class="poster">
+                        <img
+                            src="img/poster3.jpg"
+                            alt="Film posteri 3"
+                        >
+                    </div>
+
+                    <div class="poster">
+                        <img
+                            src="img/poster4.jpg"
+                            alt="Film posteri 4"
+                        >
+                    </div>
+
+                    <div class="poster">
+                        <img
+                            src="img/poster5.avif"
+                            alt="Film posteri 5"
+                        >
+                    </div>
+
+                    <div class="poster">
+                        <img
+                            src="img/poster6.jfif"
+                            alt="Film posteri 6"
+                        >
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Düymələr -->
+
+            <section class="action-section">
+
+                <button
+                    class="action-button primary-button"
+                    id="loginButton"
+                    type="button"
+                    data-i18n="loginButton"
+                >
+                    Daxil ol
+                </button>
+
+                <button
+                    class="action-button secondary-button"
+                    id="registerButton"
+                    type="button"
+                    data-i18n="registerButton"
+                >
+                    Qeydiyyat
+                </button>
+
+                <button
+                    class="guest-button"
+                    id="guestButton"
+                    type="button"
+                    data-i18n="guestButton"
+                >
+                    Qonaq kimi davam et
+                </button>
+
+            </section>
+
+        </section>
+
+
+        <!-- =================================
+             Login səhifəsi
+        ================================== -->
+
+        <section
+            class="screen login-page"
+            id="loginScreen"
+            aria-hidden="true"
+        >
+
+            <!-- Dil seçimi -->
+
+            
+
+
+            <!-- Logo -->
+
+            <section class="login-brand">
+
+                <div class="brand">
+
+                    
+
+                    <div class="brand-text">
+                        <img src="img/Logo sline.png" alt="">
+                        
+                        <span class="tv-play" >TV</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Login formu -->
+
+            <section class="login-content">
+
+                <h2 data-i18n="loginTitle">DAXİL OL</h2>
+
+                <form id="loginForm">
+
+                    <!-- Telefon və ya abonent kodu -->
+
+                    <div class="input-row">
+
+                        <div class="input-box">
+
+                            <input
+                                type="text"
+                                id="userInput"
+                                placeholder="Abonent kodu / Telefon"
+                                data-i18n-placeholder="userPlaceholder"
+                                autocomplete="username"
+                            >
+
+                        </div>
+
+                        <button
+                            type="button"
+                            class="info-button"
+                            data-message="Abonent kodunuzu və ya telefon nömrənizi daxil edin."
+                            data-i18n-message="userInfoMessage"
+                            aria-label="Abonent kodu haqqında məlumat"
+                            data-i18n-aria="userInfoAria"
+                        >
+                            i
+                        </button>
+
+                    </div>
+
+
+                    <!-- Şifrə -->
+
+                    <div class="input-row">
+
+                        <div class="input-box password-box">
+
+                            <input
+                                type="password"
+                                id="passwordInput"
+                                placeholder="Şifrə"
+                                data-i18n-placeholder="passwordPlaceholder"
+                                autocomplete="current-password"
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                id="passwordToggle"
+                                aria-label="Şifrəni göstər"
+                                data-i18n-aria="showPasswordAria"
+                            >
+
+                                <!-- Açıq göz -->
+
+                                <svg
+                                    class="eye-open"
+                                    viewBox="0 0 24 24"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"
+                                    ></path>
+
+                                    <circle
+                                        cx="12"
+                                        cy="12"
+                                        r="3"
+                                    ></circle>
+                                </svg>
+
+
+                                <!-- Üstündən xətt çəkilmiş göz -->
+
+                                <svg
+                                    class="eye-closed"
+                                    viewBox="0 0 24 24"
+                                    aria-hidden="true"
+                                >
+                                    <path d="M3 3l18 18"></path>
+
+                                    <path
+                                        d="M10.6 10.6a2 2 0 0 0 2.8 2.8"
+                                    ></path>
+
+                                    <path
+                                        d="M9.9 4.3A11.4 11.4 0 0 1 12 4c6.5 0 10 8 10 8a16 16 0 0 1-2.2 3.1"
+                                    ></path>
+
+                                    <path
+                                        d="M6.2 6.2C3.5 8.1 2 12 2 12s3.5 8 10 8a10.6 10.6 0 0 0 4.1-.8"
+                                    ></path>
+                                </svg>
+
+                            </button>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            class="info-button"
+                            data-message="Hesabınız üçün təyin edilmiş şifrəni daxil edin."
+                            data-i18n-message="passwordInfoMessage"
+                            aria-label="Şifrə haqqında məlumat"
+                            data-i18n-aria="passwordInfoAria"
+                        >
+                            i
+                        </button>
+
+                    </div>
+
+
+                    <!-- Xəta mesajı -->
+
+                    <p
+                        class="form-message"
+                        id="formMessage"
+                        aria-live="polite"
+                    ></p>
+
+
+                    <!-- Form düyməsi -->
+
+                    <button
+                        type="submit"
+                        class="submit-button"
+                        id="submitButton"
+                        disabled
+                        data-i18n="submitButton"
+                    >
+                        Daxil ol
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- Aşağı hissə -->
+
+            <section class="login-footer">
+
+                <p data-i18n="welcomeFooter">SLine TV-yə xoş gəlmisiniz!</p>
+
+                <nav class="footer-links">
+
+                   
+
+                    
+
+                    <a href="#" data-i18n="forgotPassword">
+                        Şifrəni unutmusunuz?
+                    </a>
+
+                    
+
+                    <button
+                        class="back-button"
+                        id="backButton"
+                        type="button"
+                        data-i18n="backButton"
+                    >
+                        Geri qayıt
+                    </button>
+
+                </nav>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

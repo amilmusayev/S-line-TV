@@ -1,0 +1,2045 @@
+/* =========================================================
+   ÜMUMİ PARAMETRLƏR
+========================================================= */
+
+:root {
+    --background-dark: #05091b;
+    --background-light: #070b20;
+
+    --white: #ffffff;
+
+    --purple: #9d1ff0;
+    --purple-light: #b14cff;
+
+    --blue: #344cff;
+
+    --green: #8ed530;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+}
+
+
+html {
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+}
+
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    color: var(--white);
+
+    background-color: #02040e;
+}
+
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+
+button,
+select {
+    cursor: pointer;
+}
+
+
+
+/* =========================================================
+   ƏSAS KONTEYNER
+========================================================= */
+
+.app-container {
+    width: 100%;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+
+.screen {
+    display: none;
+
+    width: 100%;
+    max-width: 430px;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    margin: 0 auto;
+}
+
+
+.screen.active {
+    display: flex;
+}
+
+
+
+/* =========================================================
+   QARŞILAMA SƏHİFƏSİ
+========================================================= */
+
+.welcome-page {
+    position: relative;
+
+    flex-direction: column;
+
+    padding:
+        35px 18px 25px;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 45%,
+            rgba(72, 43, 176, 0.18),
+            transparent 45%
+        ),
+
+        linear-gradient(
+            180deg,
+            var(--background-light) 0%,
+            var(--background-dark) 100%
+        );
+}
+
+
+
+/* =========================================================
+   QARŞILAMA FON İŞIQLARI
+========================================================= */
+
+.welcome-page::before {
+    content: "";
+
+    position: absolute;
+
+    top: -150px;
+    left: -100px;
+
+    width: 300px;
+    height: 300px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(130, 43, 255, 0.12);
+
+    filter:
+        blur(90px);
+
+    pointer-events: none;
+}
+
+
+.welcome-page::after {
+    content: "";
+
+    position: absolute;
+
+    right: -130px;
+    bottom: 130px;
+
+    width: 280px;
+    height: 280px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(47, 75, 255, 0.12);
+
+    filter:
+        blur(90px);
+
+    pointer-events: none;
+}
+
+
+
+/* =========================================================
+   QARŞILAMA — SLINE TV BRAND
+========================================================= */
+
+.brand-section {
+    position: relative;
+
+    z-index: 4;
+
+    width: 100%;
+    min-height: 220px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    border-radius: 18px;
+
+    isolation: isolate;
+
+    box-shadow:
+        0 20px 45px
+        rgba(0, 0, 0, 0.24);
+}
+
+
+
+/* =========================================================
+   BRAND BLUR FON
+========================================================= */
+
+.brand-section::before {
+    content: "";
+
+    position: absolute;
+
+    inset: -24px;
+
+    z-index: -3;
+
+    background-image:
+        url("img/poster2.jpg");
+
+    background-size: cover;
+
+    background-position: center;
+
+    filter:
+        blur(13px);
+
+    transform:
+        scale(1.14);
+}
+
+
+
+/* =========================================================
+   BRAND DARK OVERLAY
+========================================================= */
+
+.brand-section::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -2;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(4, 10, 20, 0.18) 0%,
+            rgba(2, 10, 18, 0.35) 52%,
+            rgba(1, 6, 15, 0.62) 100%
+        );
+}
+
+
+
+/* =========================================================
+   QARŞILAMA DİL SWITCHER
+========================================================= */
+
+.welcome-language-switcher {
+    position: absolute;
+
+    top: 14px;
+    right: 14px;
+
+    z-index: 50;
+}
+
+
+
+/* =========================================================
+   DİLİN ƏSAS DÜYMƏSİ
+========================================================= */
+
+.welcome-language-button {
+    position: relative;
+
+    min-width: 82px;
+    height: 38px;
+
+    padding:
+        0 13px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.55);
+
+    outline: none;
+
+    border-radius: 999px;
+
+    color:
+        rgba(255, 255, 255, 0.94);
+
+    background:
+        rgba(38, 40, 48, 0.62);
+
+    backdrop-filter:
+        blur(14px);
+
+    -webkit-backdrop-filter:
+        blur(14px);
+
+    box-shadow:
+        inset 0 1px 0
+        rgba(255, 255, 255, 0.10),
+
+        0 8px 22px
+        rgba(0, 0, 0, 0.20);
+
+    font-size: 13px;
+
+    appearance: none;
+
+    -webkit-appearance: none;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+
+.welcome-language-button:hover {
+    transform:
+        translateY(-1px);
+
+    border-color:
+        rgba(255, 255, 255, 0.9);
+
+    background:
+        rgba(58, 60, 70, 0.78);
+}
+
+
+
+/* =========================================================
+   GLOBE ICON
+========================================================= */
+
+.welcome-language-globe {
+    width: 17px;
+    height: 17px;
+
+    display: grid;
+
+    place-items: center;
+
+    flex-shrink: 0;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.65);
+
+    border-radius: 50%;
+
+    color:
+        rgba(255, 255, 255, 0.9);
+
+    font-size: 9px;
+
+    line-height: 1;
+}
+
+
+
+/* =========================================================
+   LANGUAGE ARROW
+========================================================= */
+
+.welcome-language-arrow {
+    color:
+        rgba(255, 255, 255, 0.65);
+
+    font-size: 11px;
+
+    line-height: 1;
+
+    transition:
+        transform 0.22s ease;
+}
+
+
+.welcome-language-switcher.open
+.welcome-language-arrow {
+    transform:
+        rotate(180deg);
+}
+
+
+
+/* =========================================================
+   LANGUAGE DROPDOWN
+========================================================= */
+
+.welcome-language-menu {
+    position: absolute;
+
+    top:
+        calc(100% + 6px);
+
+    right: 0;
+
+    width: 110px !important;
+
+    padding: 5px;
+
+    display: block;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.10);
+
+    border-radius: 11px;
+
+    background:
+        rgba(15, 17, 26, 0.96);
+
+    backdrop-filter:
+        blur(18px);
+
+    -webkit-backdrop-filter:
+        blur(18px);
+
+    box-shadow:
+        0 12px 30px
+        rgba(0, 0, 0, 0.35),
+
+        inset 0 1px 0
+        rgba(255, 255, 255, 0.04);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transform:
+        translateY(-5px)
+        scale(0.97);
+
+    transform-origin:
+        top right;
+
+    transition:
+        opacity 0.18s ease,
+        visibility 0.18s ease,
+        transform 0.18s ease;
+}
+
+
+.welcome-language-switcher.open
+.welcome-language-menu {
+    opacity: 1;
+
+    visibility: visible;
+
+    pointer-events: auto;
+
+    transform:
+        translateY(0)
+        scale(1);
+}
+
+
+
+/* =========================================================
+   LANGUAGE OPTION
+========================================================= */
+
+.welcome-language-option {
+    width: 100%;
+
+    height: 34px;
+    min-height: 34px;
+
+    padding:
+        0 7px;
+
+    margin: 0;
+
+    display: grid;
+
+    grid-template-columns:
+        28px 1fr;
+
+    align-items: center;
+
+    gap: 6px;
+
+    border: none;
+
+    outline: none;
+
+    border-radius: 8px;
+
+    color:
+        rgba(255, 255, 255, 0.72);
+
+    background:
+        transparent;
+
+    text-align: left;
+
+    appearance: none;
+
+    -webkit-appearance: none;
+
+    transition:
+        background 0.18s ease,
+        color 0.18s ease,
+        transform 0.18s ease;
+}
+
+
+.welcome-language-option +
+.welcome-language-option {
+    margin-top: 2px;
+}
+
+
+.welcome-language-option > span {
+    width: 26px;
+    height: 24px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 6px;
+
+    color:
+        rgba(255, 255, 255, 0.72);
+
+    background:
+        rgba(255, 255, 255, 0.07);
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.3px;
+}
+
+
+.welcome-language-option strong {
+    color: inherit;
+
+    font-size: 11px;
+
+    font-weight: 500;
+
+    white-space: nowrap;
+}
+
+
+.welcome-language-option:hover {
+    color: #ffffff;
+
+    background:
+        rgba(255, 255, 255, 0.07);
+
+    transform:
+        translateX(1px);
+}
+
+
+
+/* =========================================================
+   AKTİV DİL
+========================================================= */
+
+.welcome-language-option.active {
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(132, 59, 255, 0.30),
+            rgba(69, 58, 212, 0.14)
+        );
+}
+
+
+.welcome-language-option.active > span {
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            #9954ff,
+            #5634df
+        );
+
+    box-shadow:
+        0 0 12px
+        rgba(127, 66, 255, 0.25);
+}
+
+
+
+/* =========================================================
+   WELCOME BRAND CENTER
+========================================================= */
+
+.welcome-brand-center {
+    position: relative;
+
+    z-index: 3;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 11px;
+
+    transform:
+        translateY(8px);
+}
+
+
+
+/* =========================================================
+   WELCOME LOGO
+========================================================= */
+
+.welcome-logo {
+    position: relative;
+
+    width: 88px;
+    height: 88px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    border-radius: 22px;
+
+    filter:
+        drop-shadow(
+            0 13px 20px
+            rgba(57, 18, 176, 0.42)
+        );
+
+    animation:
+        welcomeLogoFloat
+        4s ease-in-out infinite;
+}
+
+
+.welcome-logo img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: inherit;
+}
+
+
+.welcome-logo::after {
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    bottom: -12px;
+
+    width: 72px;
+    height: 28px;
+
+    transform:
+        translateX(-50%);
+
+    border-radius: 50%;
+
+    background:
+        rgba(92, 45, 255, 0.68);
+
+    filter:
+        blur(20px);
+
+    z-index: -1;
+}
+
+
+@keyframes welcomeLogoFloat {
+
+    0%,
+    100% {
+        transform:
+            translateY(0);
+    }
+
+    50% {
+        transform:
+            translateY(-5px);
+    }
+}
+
+
+
+/* =========================================================
+   TV BADGE
+========================================================= */
+
+.welcome-tv-badge {
+    min-width: 75px;
+
+    height: 33px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+
+    padding:
+        0 11px;
+
+    border:
+        1.5px solid
+        #59e8ff;
+
+    border-radius: 5px;
+
+    color:
+        #effdff;
+
+    background:
+        rgba(6, 33, 47, 0.52);
+
+    backdrop-filter:
+        blur(8px);
+
+    -webkit-backdrop-filter:
+        blur(8px);
+
+    box-shadow:
+        0 0 9px
+        rgba(64, 227, 255, 0.28),
+
+        inset 0 0 10px
+        rgba(64, 227, 255, 0.07);
+
+    font-size: 18px;
+
+    font-weight: 400;
+
+    letter-spacing: 0.3px;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+
+.welcome-tv-badge:hover {
+    transform:
+        translateY(-1px)
+        scale(1.03);
+
+    background:
+        rgba(11, 50, 65, 0.66);
+
+    box-shadow:
+        0 0 16px
+        rgba(64, 227, 255, 0.42),
+
+        inset 0 0 12px
+        rgba(64, 227, 255, 0.10);
+}
+
+
+.welcome-tv-play {
+    width: 0;
+    height: 0;
+
+    border-top:
+        5px solid transparent;
+
+    border-bottom:
+        5px solid transparent;
+
+    border-left:
+        8px solid #6cecff;
+}
+
+
+
+/* =========================================================
+   POSTER SECTION
+========================================================= */
+
+.poster-section {
+    position: relative;
+
+    z-index: 2;
+
+    width: 100%;
+
+    margin-top: 26px;
+}
+
+
+.poster-section::before {
+    content: "";
+
+    position: absolute;
+
+    top: -2px;
+    left: 0;
+
+    z-index: 3;
+
+    width: 100%;
+    height: 45px;
+
+    background:
+        linear-gradient(
+            180deg,
+            var(--background-light) 0%,
+            rgba(7, 11, 32, 0) 100%
+        );
+
+    pointer-events: none;
+}
+
+
+.poster-section::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: -2px;
+    left: 0;
+
+    z-index: 3;
+
+    width: 100%;
+    height: 70px;
+
+    background:
+        linear-gradient(
+            0deg,
+            var(--background-dark) 0%,
+            rgba(5, 9, 27, 0) 100%
+        );
+
+    pointer-events: none;
+}
+
+
+.poster-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    width: 100%;
+
+    gap: 7px;
+}
+
+
+.poster {
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 1 / 1;
+
+    overflow: hidden;
+
+    border-radius: 6px;
+
+    background-color:
+        #151b36;
+}
+
+
+.poster img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center;
+}
+
+
+.poster::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            rgba(4, 8, 25, 0.12),
+            rgba(4, 8, 25, 0.45)
+        );
+
+    pointer-events: none;
+}
+
+
+
+/* =========================================================
+   QARŞILAMA DÜYMƏLƏRİ
+========================================================= */
+
+.action-section {
+    position: relative;
+
+    z-index: 5;
+
+    margin-top: auto;
+
+    padding-top: 25px;
+}
+
+
+.action-button {
+    width: 100%;
+
+    height: 56px;
+
+    border-radius: 8px;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.primary-button {
+    border: none;
+
+    color:
+        var(--white);
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--purple) 0%,
+            #5a35f0 55%,
+            var(--blue) 100%
+        );
+
+    box-shadow:
+        0 8px 24px
+        rgba(92, 52, 242, 0.25);
+}
+
+
+.secondary-button {
+    margin-top: 14px;
+
+    color:
+        var(--white);
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.13);
+
+    background:
+        rgba(7, 12, 31, 0.7);
+}
+
+
+.guest-button {
+    display: block;
+
+    margin:
+        19px auto 0;
+
+    border: none;
+
+    outline: none;
+
+    color:
+        rgba(255, 255, 255, 0.72);
+
+    background:
+        transparent;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    transition:
+        color 0.2s ease,
+        opacity 0.2s ease;
+}
+
+
+.action-button:hover {
+    transform:
+        translateY(-2px);
+}
+
+
+.primary-button:hover {
+    box-shadow:
+        0 10px 30px
+        rgba(92, 52, 242, 0.4);
+}
+
+
+.secondary-button:hover {
+    border-color:
+        rgba(151, 71, 255, 0.6);
+}
+
+
+.guest-button:hover {
+    color:
+        var(--white);
+}
+
+
+.action-button:active {
+    transform:
+        scale(0.98);
+}
+
+
+.guest-button:active {
+    opacity: 0.6;
+}
+
+
+
+/* =========================================================
+   LOGIN SƏHİFƏSİ
+========================================================= */
+
+.login-page {
+    position: relative;
+
+    flex-direction: column;
+
+    padding:
+        55px 25px 45px;
+
+    overflow-x: hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% -8%,
+            rgba(231, 0, 139, 0.95) 0%,
+            rgba(124, 0, 113, 0.45) 20%,
+            rgba(20, 2, 31, 0.22) 38%,
+            transparent 52%
+        ),
+
+        radial-gradient(
+            circle at 50% 108%,
+            rgba(225, 0, 145, 0.85) 0%,
+            rgba(97, 7, 133, 0.34) 22%,
+            transparent 50%
+        ),
+
+        linear-gradient(
+            180deg,
+            #090014 0%,
+            #05000d 100%
+        );
+}
+
+
+
+/* =========================================================
+   LOGIN FON XƏTLƏRİ
+========================================================= */
+
+.login-page::before,
+.login-page::after {
+    content: "";
+
+    position: absolute;
+
+    left: -20%;
+
+    width: 140%;
+    height: 190px;
+
+    opacity: 0.20;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            transparent 49.5%,
+            rgba(255, 0, 153, 0.8) 50%,
+            transparent 50.5%
+        ),
+
+        linear-gradient(
+            0deg,
+            transparent 49.5%,
+            rgba(255, 0, 153, 0.45) 50%,
+            transparent 50.5%
+        );
+
+    background-size:
+        90px 90px;
+
+    transform:
+        perspective(240px)
+        rotateX(58deg);
+
+    pointer-events: none;
+}
+
+
+.login-page::before {
+    top: -75px;
+}
+
+
+.login-page::after {
+    bottom: -85px;
+}
+
+
+
+/* =========================================================
+   LOGIN SƏHİFƏSİNDƏ DİL SEÇİMİNİ GİZLƏT
+========================================================= */
+
+.language-wrapper {
+    display: none !important;
+}
+
+
+
+/* =========================================================
+   LOGIN BRAND
+========================================================= */
+
+.login-brand {
+    position: relative;
+
+    z-index: 4;
+
+    margin-top: 52px;
+
+    display: flex;
+
+    justify-content: center;
+}
+
+
+.login-brand .brand {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+
+.login-brand .brand-text {
+    text-align: center;
+}
+
+
+.login-brand .brand-text h1 {
+    padding-top: 0;
+
+    color: #ffffff;
+
+    font-size: 54px;
+
+    line-height: 1;
+
+    font-weight: 800;
+
+    letter-spacing: -1.8px;
+
+    text-shadow:
+        0 8px 30px
+        rgba(173, 77, 255, 0.18);
+}
+
+
+.login-brand .brand-text span {
+    display: block;
+
+    margin-top: 8px;
+    margin-left: 0;
+
+    color: #8c4dff;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 7px;
+
+    text-transform: uppercase;
+}
+
+
+
+/* =========================================================
+   LOGIN CONTENT
+========================================================= */
+
+.login-content {
+    position: relative;
+
+    z-index: 4;
+
+    margin-top: 72px;
+
+    text-align: center;
+}
+
+
+.login-content h2 {
+    position: relative;
+
+    display: inline-block;
+
+    margin-bottom: 38px;
+
+    color:
+        rgba(255, 255, 255, 0.90);
+
+    font-size: 24px;
+
+    font-weight: 500;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    text-shadow:
+        0 4px 22px
+        rgba(193, 84, 255, 0.18);
+}
+
+
+.login-content h2::after {
+    content: "";
+
+    display: block;
+
+    width: 72px;
+    height: 3px;
+
+    margin:
+        10px auto 0;
+
+    border-radius: 999px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #b125ef,
+            #5b3cff
+        );
+
+    box-shadow:
+        0 0 16px
+        rgba(125, 69, 255, 0.35);
+}
+
+
+
+/* =========================================================
+   INPUT ROW
+========================================================= */
+
+.input-row {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 20px;
+}
+
+
+
+/* =========================================================
+   INPUT BOX
+========================================================= */
+
+.input-box {
+    position: relative;
+
+    flex: 1;
+
+    min-width: 0;
+
+    height: 54px;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.30);
+
+    border-radius: 14px;
+
+    background:
+        rgba(8, 6, 18, 0.78);
+
+    backdrop-filter:
+        blur(10px);
+
+    -webkit-backdrop-filter:
+        blur(10px);
+
+    box-shadow:
+        inset 0 1px 0
+        rgba(255, 255, 255, 0.05),
+
+        0 10px 24px
+        rgba(0, 0, 0, 0.18);
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+}
+
+
+.input-box:hover {
+    border-color:
+        rgba(170, 92, 255, 0.55);
+}
+
+
+.input-box:focus-within {
+    border-color:
+        #a23cff;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(162, 60, 255, 0.14),
+
+        0 0 24px
+        rgba(162, 60, 255, 0.18),
+
+        inset 0 1px 0
+        rgba(255, 255, 255, 0.07);
+
+    transform:
+        translateY(-1px);
+}
+
+
+.input-box input {
+    width: 100%;
+    height: 100%;
+
+    padding:
+        0 18px;
+
+    border: none;
+
+    outline: none;
+
+    color:
+        var(--white);
+
+    background:
+        transparent;
+
+    font-size: 16px;
+
+    font-weight: 500;
+}
+
+
+.input-box input::placeholder {
+    color:
+        rgba(255, 255, 255, 0.55);
+}
+
+
+.password-box input {
+    padding-right: 54px;
+}
+
+
+
+/* =========================================================
+   INFO BUTTON
+========================================================= */
+
+.info-button {
+    height: 24px !important;
+    width:  24px !important;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    border:
+        2px solid
+        rgba(255, 255, 255, 0.88);
+
+    border-radius: 50%;
+
+    color:
+        var(--white);
+
+    background:
+        transparent;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 24px;
+
+    font-weight: 700;
+
+    box-shadow:
+        0 4px 12px
+        rgba(0, 0, 0, 0.12);
+
+    transition:
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+.info-button:hover {
+    color:
+        #c37dff;
+
+    border-color:
+        #c37dff;
+
+    transform:
+        scale(1.06);
+}
+
+
+
+/* =========================================================
+   PASSWORD TOGGLE
+========================================================= */
+
+.password-toggle {
+    position: absolute;
+
+    top: 50%;
+    right: 15px;
+
+    width: 24px;
+    height: 24px;
+
+    padding: 0;
+
+    border: none;
+
+    color:
+        rgba(255, 255, 255, 0.85);
+
+    background:
+        transparent;
+
+    transform:
+        translateY(-50%);
+}
+
+
+.password-toggle svg {
+    width: 100%;
+    height: 100%;
+
+    fill: none;
+
+    stroke:
+        currentColor;
+
+    stroke-width: 2;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+}
+
+
+.eye-closed {
+    display: none;
+}
+
+
+.password-toggle.active
+.eye-open {
+    display: none;
+}
+
+
+.password-toggle.active
+.eye-closed {
+    display: block;
+}
+
+
+
+/* =========================================================
+   FORM MESSAGE
+========================================================= */
+
+.form-message {
+    min-height: 20px;
+
+    margin-top: -4px;
+
+    margin-bottom: 12px;
+
+    color:
+        #ff8dba;
+
+    font-size: 13px;
+}
+
+
+
+/* =========================================================
+   LOGIN SUBMIT BUTTON
+========================================================= */
+
+.submit-button {
+    position: relative;
+
+    width: 210px;
+    max-width: 100%;
+
+    height: 60px;
+
+    margin-top: 18px;
+
+    padding:
+        0 30px;
+
+    overflow: hidden;
+
+    border: none;
+
+    border-radius: 999px;
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ac24f2 0%,
+            #7b31f3 45%,
+            #4a44ff 100%
+        );
+
+    font-size: 18px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.3px;
+
+    box-shadow:
+        0 14px 35px
+        rgba(108, 51, 242, 0.30),
+
+        inset 0 1px 0
+        rgba(255, 255, 255, 0.15);
+
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        filter 0.2s ease;
+}
+
+
+/* Düymədə yumşaq işıq */
+
+.submit-button::before {
+    content: "";
+
+    position: absolute;
+
+    top: -60%;
+
+    left: -45%;
+
+    width: 35%;
+
+    height: 220%;
+
+    transform:
+        rotate(25deg);
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, 0.22),
+            transparent
+        );
+
+    transition:
+        left 0.7s ease;
+}
+
+
+.submit-button:hover:not(:disabled)::before {
+    left: 125%;
+}
+
+
+.submit-button:hover:not(:disabled) {
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 18px 38px
+        rgba(108, 51, 242, 0.42),
+
+        0 0 22px
+        rgba(162, 71, 255, 0.22);
+}
+
+
+.submit-button:active:not(:disabled) {
+    transform:
+        scale(0.98);
+}
+
+
+.submit-button:disabled {
+    color:
+        rgba(255, 255, 255, 0.42);
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(50, 44, 58, 0.95),
+            rgba(38, 34, 46, 0.95)
+        );
+
+    cursor:
+        not-allowed;
+
+    box-shadow: none;
+
+    filter:
+        grayscale(8%);
+}
+
+
+
+/* =========================================================
+   LOGIN FOOTER
+========================================================= */
+
+.login-footer {
+    position: relative;
+
+    z-index: 4;
+
+    margin-top: 56px;
+
+    text-align: center;
+}
+
+
+.login-footer > p {
+    color:
+        rgba(255, 255, 255, 0.82);
+
+    font-size: 16px;
+
+    font-weight: 600;
+}
+
+
+.footer-links {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 24px;
+
+    margin-top: 30px;
+}
+
+
+.footer-links a,
+.back-button {
+    border: none;
+
+    color:
+        #98eb31;
+
+    background:
+        transparent;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition:
+        color 0.2s ease,
+        transform 0.2s ease,
+        opacity 0.2s ease;
+}
+
+
+.footer-links a:hover,
+.back-button:hover {
+    color:
+        #c5ff69;
+
+    transform:
+        translateY(-1px);
+}
+
+
+
+/* =========================================================
+   HÜNDÜRLÜYÜ AZ EKRANLAR
+========================================================= */
+
+@media screen and (max-height: 760px) {
+
+    .welcome-page {
+        padding-top: 22px;
+    }
+
+
+    .brand-section {
+        min-height: 190px;
+    }
+
+
+    .welcome-logo {
+        width: 76px;
+        height: 76px;
+
+        border-radius: 19px;
+    }
+
+
+    .welcome-tv-badge {
+        height: 30px;
+
+        min-width: 69px;
+
+        font-size: 16px;
+    }
+
+
+    .poster-section {
+        margin-top: 15px;
+    }
+
+
+    .action-button {
+        height: 50px;
+    }
+
+
+    /* LOGIN */
+
+    .login-page {
+        padding-top: 35px;
+    }
+
+
+    .login-brand {
+        margin-top: 25px;
+    }
+
+
+    .login-content {
+        margin-top: 45px;
+    }
+
+
+    .login-content h2 {
+        margin-bottom: 28px;
+
+        font-size: 22px;
+    }
+
+
+    .input-box {
+        height: 50px;
+    }
+
+
+    .submit-button {
+        height: 56px;
+
+        margin-top: 14px;
+    }
+
+
+    .login-footer {
+        margin-top: 38px;
+    }
+
+
+    .footer-links {
+        gap: 18px;
+
+        margin-top: 24px;
+    }
+}
+
+
+
+/* =========================================================
+   KİÇİK TELEFONLAR
+========================================================= */
+
+@media screen and (max-width: 380px) {
+
+    .welcome-page {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+
+    .brand-section {
+        min-height: 200px;
+
+        border-radius: 15px;
+    }
+
+
+    .welcome-language-switcher {
+        top: 11px;
+
+        right: 11px;
+    }
+
+
+    .welcome-language-button {
+        min-width: 76px;
+
+        height: 34px;
+
+        padding:
+            0 10px;
+
+        font-size: 11px;
+    }
+
+
+    .welcome-language-menu {
+        width: 138px;
+
+        top:
+            calc(100% + 5px);
+
+        padding: 4px;
+    }
+
+
+    .welcome-language-option {
+        height: 33px;
+
+        min-height: 33px;
+
+        grid-template-columns:
+            27px 1fr;
+
+        gap: 5px;
+
+        padding:
+            0 6px;
+    }
+
+
+    .welcome-language-option > span {
+        width: 25px;
+
+        height: 23px;
+
+        font-size: 8px;
+    }
+
+
+    .welcome-language-option strong {
+        font-size: 10px;
+    }
+
+
+    .welcome-logo {
+        width: 80px;
+        height: 80px;
+
+        border-radius: 20px;
+    }
+
+
+    /* LOGIN */
+
+    .login-page {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+
+    
+
+
+    .login-brand .brand-text .tv-play {
+    min-width: 86px;
+    height: 38px;
+
+    padding: 0 14px !important;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    border: 1.5px solid #56e7ff;
+    border-radius: 6px;
+
+    color: #f4fdff;
+
+    background:
+        rgba(10, 28, 42, 0.42);
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    box-shadow:
+        0 0 8px rgba(86, 231, 255, 0.28),
+        inset 0 0 8px rgba(86, 231, 255, 0.05);
+
+    font-size: 20px;
+    font-weight: 400;
+
+    letter-spacing: 0.5px;
+
+    position: relative;
+}
+
+   .login-brand .brand-text img {
+        width: 120px;
+        height: auto;
+        display: block;
+    }
+
+
+    .login-content {
+        margin-top: 42px;
+    }
+
+
+    .login-content h2 {
+        margin-bottom: 24px;
+
+        font-size: 21px;
+    }
+
+
+    .input-row {
+        gap: 8px;
+    }
+
+
+    .input-box {
+        height: 50px;
+
+        border-radius: 12px;
+    }
+
+
+    .input-box input {
+        font-size: 14px;
+    }
+
+
+    .submit-button {
+        width: 190px;
+
+        height: 56px;
+
+        font-size: 17px;
+    }
+
+
+    .info-button {
+        width: 32px !important;
+
+        height: 32px !important;
+
+        font-size: 22px;
+    }
+
+
+    .login-footer > p,
+    .footer-links a,
+    .back-button {
+        font-size: 15px;
+    }
+}
